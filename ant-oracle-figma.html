@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-design="oracle">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANT Oracle — Web3 SMM & Community Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SWITCHER — 3 DISTINCT VISUAL DIRECTIONS
+   1. CIPHER      — Dark crypto-native, terminal green on black
+   2. ORACLE      — Premium editorial, off-white & deep navy
+   3. SIGNAL      — Bold kinetic, electric orange & white
+   ============================================================ */
+
+:root {
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+  --radius-sm: 0.25rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem; --radius-2xl: 1.5rem; --radius-full: 9999px;
+  --content-narrow: 640px; --content-default: 960px; --content-wide: 1200px;
+}
+
+/* ── CIPHER (Dark Terminal) ─────────────────────────── */
+[data-design="cipher"] {
+  --bg: #080c08;
+  --surface: #0d120d;
+  --surface-2: #111811;
+  --surface-3: #162016;
+  --border: rgba(74,255,74,0.12);
+  --divider: rgba(74,255,74,0.07);
+  --text: #e8ffe8;
+  --text-muted: #7aaa7a;
+  --text-faint: #3d663d;
+  --accent: #4aff4a;
+  --accent-hover: #6fff6f;
+  --accent-dim: rgba(74,255,74,0.08);
+  --accent-glow: 0 0 30px rgba(74,255,74,0.15);
+  --font-display: 'Space Mono', monospace;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-tag: 'Space Mono', monospace;
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.6);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.8);
+  --btn-radius: var(--radius-sm);
+  --card-radius: var(--radius-md);
+}
+
+/* ── ORACLE (Premium Editorial) ─────────────────────── */
+[data-design="oracle"] {
+  --bg: #f4f0e8;
+  --surface: #faf7f2;
+  --surface-2: #ffffff;
+  --surface-3: #ede8df;
+  --border: rgba(15,20,60,0.1);
+  --divider: rgba(15,20,60,0.07);
+  --text: #0f143c;
+  --text-muted: #5a5f7a;
+  --text-faint: #9a9fb8;
+  --accent: #1a1f5c;
+  --accent-hover: #0f143c;
+  --accent-dim: rgba(26,31,92,0.06);
+  --accent-glow: none;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+  --font-tag: 'Satoshi', sans-serif;
+  --shadow-md: 0 4px 20px rgba(15,20,60,0.08);
+  --shadow-lg: 0 16px 48px rgba(15,20,60,0.12);
+  --btn-radius: var(--radius-full);
+  --card-radius: var(--radius-xl);
+}
+
+/* ── SIGNAL (Bold Kinetic) ───────────────────────────── */
+[data-design="signal"] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1e1e1e;
+  --surface-3: #282828;
+  --border: rgba(255,255,255,0.08);
+  --divider: rgba(255,255,255,0.05);
+  --text: #f5f5f5;
+  --text-muted: #8a8a8a;
+  --text-faint: #4a4a4a;
+  --accent: #ff5a00;
+  --accent-hover: #ff7a30;
+  --accent-dim: rgba(255,90,0,0.08);
+  --accent-glow: 0 0 40px rgba(255,90,0,0.2);
+  --font-display: 'Cabinet Grotesk', 'Inter', sans-serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+  --font-tag: 'Space Mono', monospace;
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.7);
+  --btn-radius: var(--radius-sm);
+  --card-radius: var(--radius-lg);
+}
+
+/* ── BASE ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+ul { list-style: none; }
+
+/* ── SWITCHER UI ─────────────────────────────────────── */
+.switcher {
+  position: fixed; top: var(--space-4); right: var(--space-4); z-index: 1000;
+  display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-end;
+}
+.switcher-label {
+  font-family: var(--font-tag); font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-faint); opacity: 0.7;
+  margin-bottom: 2px;
+}
+.switcher-btns { display: flex; gap: var(--space-2); }
+.sw-btn {
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  font-size: 11px; font-family: var(--font-tag); letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted);
+  transition: all 0.2s; cursor: pointer;
+}
+.sw-btn:hover { color: var(--accent); border-color: var(--accent); }
+.sw-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-5) clamp(var(--space-8), 6vw, var(--space-16));
+  border-bottom: 1px solid var(--divider);
+  background: oklch(from var(--bg) l c h / 0.85);
+  backdrop-filter: blur(20px);
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700;
+  color: var(--text); display: flex; align-items: center; gap: var(--space-2);
+  letter-spacing: -0.02em;
+}
+[data-design="cipher"] .nav-logo { color: var(--accent); }
+.logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+[data-design="cipher"] .logo-dot { box-shadow: 0 0 10px var(--accent); animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.nav-links { display: flex; gap: var(--space-8); align-items: center; }
+.nav-links a {
+  font-size: var(--text-sm); color: var(--text-muted);
+  transition: color 0.2s; font-weight: 500; letter-spacing: 0.01em;
+}
+[data-design="cipher"] .nav-links a { font-family: var(--font-display); font-size: 13px; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  padding: 10px 22px; border-radius: var(--btn-radius);
+  background: var(--accent); color: var(--bg);
+  font-size: var(--text-sm); font-weight: 700;
+  letter-spacing: 0.03em; transition: all 0.2s;
+  font-family: var(--font-body);
+}
+[data-design="cipher"] .nav-cta { font-family: var(--font-display); font-size: 12px; }
+.nav-cta:hover { background: var(--accent-hover); box-shadow: var(--accent-glow); }
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* ── HERO ─────────────────────────────────────────────── */
+.hero {
+  min-height: 100svh; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 clamp(var(--space-8), 6vw, var(--space-16));
+  padding-top: 100px;
+  position: relative; overflow: hidden;
+}
+/* CIPHER hero: grid lines */
+[data-design="cipher"] .hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(74,255,74,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,255,74,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+/* ORACLE hero: warm gradient wash */
+[data-design="oracle"] .hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 65% 40%, rgba(26,31,92,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+/* SIGNAL hero: vertical accent bar */
+[data-design="signal"] .hero::before {
+  content: ''; position: absolute; left: clamp(var(--space-8), 6vw, var(--space-16)); top: 100px;
+  width: 2px; height: calc(100% - 100px);
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  opacity: 0.4; pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 6px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-full); width: fit-content;
+  font-size: var(--text-xs); font-family: var(--font-tag);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: var(--space-8);
+}
+[data-design="cipher"] .hero-tag { background: var(--accent-dim); border-color: rgba(74,255,74,0.2); }
+[data-design="oracle"] .hero-tag { background: var(--accent-dim); color: var(--accent); }
+[data-design="signal"] .hero-tag { background: var(--accent-dim); border-color: rgba(255,90,0,0.2); }
+.tag-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); 
+  animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.6} }
+
+.hero-heading {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: var(--text-hero); line-height: 0.95; letter-spacing: -0.03em;
+  max-width: 900px; margin-bottom: var(--space-8);
+}
+[data-design="cipher"] .hero-heading { font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+[data-design="cipher"] .hero-heading .accent-word { color: var(--accent); }
+[data-design="oracle"] .hero-heading .accent-word { 
+  font-style: italic; color: var(--accent); font-weight: 400;
+}
+[data-design="signal"] .hero-heading .accent-word { color: var(--accent); }
+
+.hero-sub {
+  font-size: var(--text-lg); color: var(--text-muted); max-width: 540px;
+  line-height: 1.6; margin-bottom: var(--space-10);
+}
+[data-design="cipher"] .hero-sub { font-family: var(--font-body); }
+
+.hero-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  padding: 14px 32px; border-radius: var(--btn-radius);
+  background: var(--accent); color: var(--bg);
+  font-size: var(--text-sm); font-weight: 700; font-family: var(--font-body);
+  letter-spacing: 0.02em; transition: all 0.2s;
+}
+[data-design="cipher"] .btn-primary { font-family: var(--font-display); font-size: 13px; letter-spacing: 0.05em; }
+.btn-primary:hover { background: var(--accent-hover); box-shadow: var(--accent-glow); }
+.btn-secondary {
+  padding: 14px 32px; border-radius: var(--btn-radius);
+  border: 1px solid var(--border); color: var(--text-muted);
+  font-size: var(--text-sm); font-weight: 500; font-family: var(--font-body);
+  transition: all 0.2s;
+}
+[data-design="cipher"] .btn-secondary { font-family: var(--font-display); font-size: 13px; }
+.btn-secondary:hover { color: var(--text); border-color: var(--text); }
+
+.hero-stats {
+  display: flex; gap: clamp(var(--space-8), 4vw, var(--space-16));
+  margin-top: clamp(var(--space-12), 8vw, var(--space-20));
+  padding-top: var(--space-8); border-top: 1px solid var(--divider);
+}
+.stat-num {
+  font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700;
+  color: var(--text); line-height: 1; letter-spacing: -0.03em;
+}
+[data-design="cipher"] .stat-num { color: var(--accent); }
+.stat-label { font-size: var(--text-xs); color: var(--text-faint); 
+  margin-top: var(--space-1); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ── TICKER ───────────────────────────────────────────── */
+.ticker-wrap {
+  overflow: hidden; border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+  padding: var(--space-4) 0;
+  background: var(--surface);
+}
+[data-design="cipher"] .ticker-wrap { background: var(--accent-dim); }
+[data-design="signal"] .ticker-wrap { background: var(--accent); }
+.ticker { display: flex; gap: 0; white-space: nowrap; width: max-content;
+  animation: ticker 25s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item {
+  display: inline-flex; align-items: center; gap: var(--space-4);
+  padding: 0 var(--space-8); font-size: var(--text-sm); font-weight: 600;
+  color: var(--text-muted); letter-spacing: 0.05em;
+}
+[data-design="signal"] .ticker-item { color: var(--bg); font-weight: 700; }
+[data-design="cipher"] .ticker-item { font-family: var(--font-display); color: var(--accent); font-size: 13px; }
+.ticker-sep { color: var(--accent); font-size: 18px; }
+[data-design="signal"] .ticker-sep { color: var(--bg); }
+
+/* ── SECTION BASE ─────────────────────────────────────── */
+section {
+  padding: clamp(var(--space-12), 8vw, var(--space-24)) clamp(var(--space-8), 6vw, var(--space-16));
+}
+.section-label {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-family: var(--font-tag); letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-6);
+}
+.section-label::before {
+  content: ''; width: 20px; height: 1px; background: var(--accent);
+}
+[data-design="cipher"] .section-label::before { display: none; }
+[data-design="cipher"] .section-label::after { content: '_'; animation: blink 1.5s step-end infinite; }
+.section-heading {
+  font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800;
+  line-height: 1.0; letter-spacing: -0.03em; color: var(--text);
+  max-width: 700px; margin-bottom: var(--space-6);
+}
+[data-design="cipher"] .section-heading { font-size: var(--text-2xl); letter-spacing: -0.01em; }
+.section-sub {
+  font-size: var(--text-lg); color: var(--text-muted); max-width: 560px;
+  line-height: 1.65; margin-bottom: var(--space-12);
+}
+
+/* ── SERVICES ─────────────────────────────────────────── */
+.services { background: var(--surface); }
+[data-design="oracle"] .services { background: var(--bg); }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+[data-design="oracle"] .services-grid { gap: var(--space-6); }
+
+.service-card {
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--surface-2);
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+[data-design="oracle"] .service-card {
+  background: var(--surface); box-shadow: var(--shadow-md);
+}
+[data-design="signal"] .service-card { background: var(--surface); }
+.service-card:hover { border-color: var(--accent); box-shadow: var(--accent-glow), var(--shadow-md); }
+[data-design="oracle"] .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+/* CIPHER card: corner brackets */
+[data-design="cipher"] .service-card::before,
+[data-design="cipher"] .service-card::after {
+  content: ''; position: absolute; width: 12px; height: 12px;
+  border-color: var(--accent); border-style: solid; opacity: 0.4;
+  transition: opacity 0.3s;
+}
+[data-design="cipher"] .service-card::before {
+  top: 10px; left: 10px; border-width: 1px 0 0 1px;
+}
+[data-design="cipher"] .service-card::after {
+  bottom: 10px; right: 10px; border-width: 0 1px 1px 0;
+}
+[data-design="cipher"] .service-card:hover::before,
+[data-design="cipher"] .service-card:hover::after { opacity: 1; }
+
+/* SIGNAL card: top accent bar */
+[data-design="signal"] .service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+[data-design="signal"] .service-card:hover::before { transform: scaleX(1); }
+
+.service-num {
+  font-family: var(--font-display); font-size: var(--text-xs); font-weight: 700;
+  color: var(--accent); letter-spacing: 0.1em; margin-bottom: var(--space-6);
+  opacity: 0.7;
+}
+[data-design="cipher"] .service-num { font-size: 12px; }
+.service-icon {
+  width: 44px; height: 44px; margin-bottom: var(--space-5);
+  color: var(--accent);
+}
+[data-design="oracle"] .service-icon {
+  background: var(--accent-dim); border-radius: var(--radius-lg); 
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-3);
+}
+.service-title {
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700;
+  color: var(--text); margin-bottom: var(--space-3); line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+[data-design="cipher"] .service-title { font-size: var(--text-base); letter-spacing: 0; font-weight: 600; }
+.service-desc {
+  font-size: var(--text-sm); color: var(--text-muted); line-height: 1.7;
+}
+
+/* ── RESULTS / METRICS ────────────────────────────────── */
+.metrics {
+  background: var(--bg);
+  position: relative; overflow: hidden;
+}
+[data-design="cipher"] .metrics { background: var(--accent-dim); }
+[data-design="signal"] .metrics { background: var(--surface); }
+[data-design="oracle"] .metrics { background: var(--accent); }
+
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-1); margin-top: var(--space-8);
+}
+.metric-cell {
+  padding: var(--space-10) var(--space-8);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+[data-design="oracle"] .metric-cell {
+  border-color: rgba(255,255,255,0.1);
+}
+[data-design="cipher"] .metric-cell { border-color: rgba(74,255,74,0.1); }
+
+.metric-big {
+  font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800;
+  line-height: 1; letter-spacing: -0.04em; color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+[data-design="oracle"] .metric-big { color: #ffffff; }
+.metric-label { font-size: var(--text-xs); color: var(--text-muted); 
+  letter-spacing: 0.1em; text-transform: uppercase; }
+[data-design="oracle"] .metric-label { color: rgba(255,255,255,0.6); }
+
+/* ── PROCESS ──────────────────────────────────────────── */
+.process { background: var(--surface); }
+[data-design="oracle"] .process { background: var(--surface-3); }
+
+.process-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4); margin-top: var(--space-10); position: relative;
+}
+.process-step {
+  padding: var(--space-8); position: relative;
+}
+[data-design="oracle"] .process-step {
+  background: var(--surface); border-radius: var(--card-radius);
+  box-shadow: var(--shadow-md); padding: var(--space-8);
+}
+[data-design="signal"] .process-step { padding: var(--space-8) 0; }
+[data-design="signal"] .process-step::before {
+  content: ''; position: absolute; top: 50%; left: 0; right: -var(--space-4);
+  height: 1px; background: var(--divider); z-index: 0;
+}
+.step-num {
+  font-family: var(--font-display); font-size: var(--text-hero); font-weight: 800;
+  line-height: 1; letter-spacing: -0.06em;
+  color: var(--border); margin-bottom: var(--space-4);
+}
+[data-design="cipher"] .step-num { font-size: var(--text-3xl); color: rgba(74,255,74,0.1); }
+[data-design="signal"] .step-num { color: rgba(255,255,255,0.04); font-size: var(--text-3xl); }
+.step-title {
+  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700;
+  color: var(--text); margin-bottom: var(--space-3); letter-spacing: -0.02em;
+}
+[data-design="cipher"] .step-title { font-size: var(--text-lg); }
+.step-desc { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.7; }
+
+/* ── CLIENTS ──────────────────────────────────────────── */
+.clients { background: var(--bg); }
+[data-design="oracle"] .clients { background: var(--surface); }
+.clients-label {
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--text-faint); margin-bottom: var(--space-6);
+  font-family: var(--font-tag);
+}
+.clients-row {
+  display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center;
+}
+.client-chip {
+  padding: 10px 20px; border-radius: var(--radius-full);
+  border: 1px solid var(--border); color: var(--text-faint);
+  font-size: var(--text-sm); font-weight: 600; font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+[data-design="cipher"] .client-chip { border-radius: var(--radius-sm); font-size: 13px; }
+.client-chip:hover { color: var(--text); border-color: var(--text-muted); }
+
+/* ── TESTIMONIALS ─────────────────────────────────────── */
+.testimonials { background: var(--surface); }
+[data-design="oracle"] .testimonials { background: var(--surface-3); }
+[data-design="signal"] .testimonials { background: var(--bg); }
+
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6); margin-top: var(--space-10);
+}
+.testi-card {
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--surface-2);
+  position: relative;
+}
+[data-design="oracle"] .testi-card {
+  background: var(--surface); box-shadow: var(--shadow-md);
+}
+.testi-quote {
+  font-family: var(--font-display); font-size: 3rem; line-height: 0.8;
+  color: var(--accent); opacity: 0.4; margin-bottom: var(--space-4);
+}
+[data-design="oracle"] .testi-quote { font-style: italic; }
+.testi-text {
+  font-size: var(--text-base); color: var(--text-muted); line-height: 1.7;
+  margin-bottom: var(--space-6);
+}
+.testi-author { font-weight: 700; color: var(--text); font-size: var(--text-sm); }
+.testi-role { font-size: var(--text-xs); color: var(--text-faint); margin-top: 2px; }
+
+/* ── PRICING ──────────────────────────────────────────── */
+.pricing { background: var(--bg); }
+[data-design="oracle"] .pricing { background: var(--bg); }
+
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4); margin-top: var(--space-10);
+}
+.pricing-card {
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  transition: all 0.3s;
+}
+.pricing-card.featured {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: var(--accent-glow), var(--shadow-lg);
+}
+[data-design="oracle"] .pricing-card.featured {
+  background: var(--accent); color: white;
+  --text: white; --text-muted: rgba(255,255,255,0.7); --text-faint: rgba(255,255,255,0.4);
+  --border: rgba(255,255,255,0.2);
+}
+.price-tier {
+  font-size: var(--text-xs); font-family: var(--font-tag); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-4);
+}
+[data-design="oracle"] .pricing-card.featured .price-tier { color: rgba(255,255,255,0.7); }
+.price-amount {
+  font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1; margin-bottom: var(--space-2);
+}
+.price-period { font-size: var(--text-xs); color: var(--text-faint); margin-bottom: var(--space-6); }
+.price-features { margin-bottom: var(--space-8); }
+.price-feature {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--divider);
+  font-size: var(--text-sm); color: var(--text-muted); line-height: 1.5;
+}
+.price-feature:last-child { border-bottom: none; }
+.price-feature-check { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+.price-cta {
+  width: 100%; padding: 12px; border-radius: var(--btn-radius);
+  font-size: var(--text-sm); font-weight: 700; font-family: var(--font-body);
+  border: 1px solid var(--border); color: var(--text);
+  transition: all 0.2s; text-align: center; display: block;
+  letter-spacing: 0.02em;
+}
+.pricing-card.featured .price-cta {
+  background: var(--bg); color: var(--accent); border-color: transparent;
+}
+[data-design="oracle"] .pricing-card.featured .price-cta {
+  background: white; color: var(--accent);
+}
+.price-cta:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+/* ── CTA SECTION ──────────────────────────────────────── */
+.cta-section {
+  text-align: center; background: var(--surface);
+  position: relative; overflow: hidden;
+}
+[data-design="cipher"] .cta-section { 
+  background: var(--accent-dim); 
+  border-top: 1px solid rgba(74,255,74,0.1);
+  border-bottom: 1px solid rgba(74,255,74,0.1);
+}
+[data-design="signal"] .cta-section { background: var(--accent); --text: #0a0a0a; --text-muted: rgba(10,10,10,0.6); }
+[data-design="oracle"] .cta-section { background: var(--accent); --text: white; --text-muted: rgba(255,255,255,0.7); }
+
+.cta-section .section-label { justify-content: center; }
+[data-design="signal"] .cta-section .section-label { color: rgba(10,10,10,0.7); }
+[data-design="signal"] .cta-section .section-label::before { background: rgba(10,10,10,0.4); }
+.cta-section .section-heading { margin-inline: auto; text-align: center; max-width: 650px; }
+.cta-section .section-sub { margin-inline: auto; text-align: center; }
+.cta-actions { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ───────────────────────────────────────────── */
+footer {
+  padding: var(--space-12) clamp(var(--space-8), 6vw, var(--space-16));
+  border-top: 1px solid var(--divider);
+  background: var(--bg);
+}
+.footer-top {
+  display: flex; justify-content: space-between; gap: var(--space-8);
+  flex-wrap: wrap; margin-bottom: var(--space-10);
+  padding-bottom: var(--space-10); border-bottom: 1px solid var(--divider);
+}
+.footer-brand .footer-logo {
+  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800;
+  color: var(--text); letter-spacing: -0.03em; margin-bottom: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+[data-design="cipher"] .footer-brand .footer-logo { color: var(--accent); }
+.footer-tagline { font-size: var(--text-sm); color: var(--text-faint); max-width: 280px; }
+.footer-cols {
+  display: flex; gap: clamp(var(--space-10), 4vw, var(--space-20)); flex-wrap: wrap;
+}
+.footer-col-title {
+  font-size: var(--text-xs); font-family: var(--font-tag); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text); font-weight: 700;
+  margin-bottom: var(--space-4);
+}
+.footer-links { display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-links a { font-size: var(--text-sm); color: var(--text-faint); transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.footer-copy { font-size: var(--text-xs); color: var(--text-faint); }
+
+/* ── SCROLL ANIMATION ─────────────────────────────────── */
+.fade-in {
+  opacity: 1;
+}
+@supports (animation-timeline: scroll()) {
+  .fade-in {
+    opacity: 0;
+    animation: reveal-fade linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  @keyframes reveal-fade { to { opacity: 1; } }
+}
+
+/* ── DESIGN-SPECIFIC EXTRAS ───────────────────────────── */
+
+/* CIPHER: scanline effect on hover */
+[data-design="cipher"] .service-card:hover::before,
+[data-design="cipher"] .service-card:hover::after {
+  opacity: 1;
+}
+[data-design="cipher"] .hero-heading {
+  text-shadow: 0 0 40px rgba(74,255,74,0.08);
+}
+
+/* ORACLE: editorial pull-quote */
+.oracle-pull {
+  display: none;
+  font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400;
+  font-style: italic; color: var(--text); line-height: 1.3;
+  border-left: 3px solid var(--accent); padding-left: var(--space-8);
+  margin: var(--space-12) 0; max-width: 700px;
+}
+[data-design="oracle"] .oracle-pull { display: block; }
+
+/* SIGNAL: full bleed about strip */
+.signal-about-strip {
+  display: none;
+  background: var(--accent); color: var(--bg);
+  padding: var(--space-6) clamp(var(--space-8), 6vw, var(--space-16));
+  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800;
+  letter-spacing: -0.02em; overflow: hidden; white-space: nowrap;
+}
+[data-design="signal"] .signal-about-strip { display: flex; }
+.strip-scroll {
+  display: flex; gap: var(--space-8); animation: ticker 15s linear infinite;
+  align-items: center;
+}
+.strip-item { flex-shrink: 0; }
+.strip-dot { color: var(--bg); opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="logo-dot"></span>ant
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start a Project</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">
+    <span class="tag-pulse"></span>
+    Web3 Growth Agency
+  </div>
+  <h1 class="hero-heading">
+    Community is<br>your <span class="accent-word">moat.</span>
+  </h1>
+  <p class="hero-sub">
+    Ant builds high-signal communities and social presence for Web3 protocols, DeFi platforms, and blockchain projects that want to own their narrative.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Work With Us</a>
+    <a href="#work" class="btn-secondary">See Case Studies</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Protocols Grown</div>
+    </div>
+    <div>
+      <div class="stat-num">4.2M</div>
+      <div class="stat-label">Community Members</div>
+    </div>
+    <div>
+      <div class="stat-num">340%</div>
+      <div class="stat-label">Avg. Follower Growth</div>
+    </div>
+    <div>
+      <div class="stat-num">3yrs</div>
+      <div class="stat-label">In Web3</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-item">Discord Management <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Twitter/X Growth <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Token Launch Strategy <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Community Moderation <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Content Strategy <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Influencer Outreach <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Telegram Ops <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Brand Positioning <span class="ticker-sep">✦</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item">Discord Management <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Twitter/X Growth <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Token Launch Strategy <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Community Moderation <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Content Strategy <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Influencer Outreach <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Telegram Ops <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Brand Positioning <span class="ticker-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<section class="clients fade-in" id="clients">
+  <div class="clients-label">Trusted by builders</div>
+  <div class="clients-row">
+    <div class="client-chip">Uniswap</div>
+    <div class="client-chip">Arbitrum</div>
+    <div class="client-chip">ZkSync</div>
+    <div class="client-chip">Optimism</div>
+    <div class="client-chip">LayerZero</div>
+    <div class="client-chip">Lens Protocol</div>
+    <div class="client-chip">Polygon</div>
+    <div class="client-chip">StarkNet</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services fade-in" id="services">
+  <div class="section-label">What we do</div>
+  <h2 class="section-heading">Full-stack community infrastructure</h2>
+  <p class="section-sub">From Discord architecture to long-form Twitter strategy, we handle the operations so your team can ship.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="service-title">Community Management</div>
+      <div class="service-desc">24/7 moderation, engagement farming, AMA ops, and Discord architecture for protocols with 1K–500K members.</div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.5 4.3 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+        </svg>
+      </div>
+      <div class="service-title">Social Media & SMM</div>
+      <div class="service-desc">Twitter/X ghostwriting, LinkedIn authority building, and content calendars tuned for Web3 audiences and algo shifts.</div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div class="service-title">Token Launch Strategy</div>
+      <div class="service-desc">Pre-launch hype cycles, TGE community readiness, airdrop narrative design, and post-launch retention programs.</div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-num">04</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+      </div>
+      <div class="service-title">Content & Copywriting</div>
+      <div class="service-desc">Threads, blog posts, pitch decks, documentation. Technical writing made human. Brand voice that resonates on-chain and off.</div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-num">05</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
+        </svg>
+      </div>
+      <div class="service-title">Analytics & Growth</div>
+      <div class="service-desc">Follower quality scoring, community health dashboards, sentiment tracking, and monthly growth reports with actionable findings.</div>
+    </div>
+
+    <div class="service-card fade-in">
+      <div class="service-num">06</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+        </svg>
+      </div>
+      <div class="service-title">KOL & Influencer Ops</div>
+      <div class="service-desc">Web3 influencer sourcing, collab negotiation, campaign execution, and partnership tracking across Crypto Twitter and YouTube.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORACLE PULL QUOTE -->
+<section class="oracle-pull fade-in" style="padding: 0 clamp(var(--space-8), 6vw, var(--space-16)); margin-block: var(--space-12);">
+  "Most Web3 projects die of community neglect, not bad tech. Ant exists to fix that."
+</section>
+
+<!-- METRICS -->
+<section class="metrics fade-in" id="results">
+  <div class="section-label">By the numbers</div>
+  <h2 class="section-heading">Results that compound</h2>
+  <div class="metrics-grid">
+    <div class="metric-cell fade-in">
+      <div class="metric-big">4.2M+</div>
+      <div class="metric-label">Members Managed</div>
+    </div>
+    <div class="metric-cell fade-in">
+      <div class="metric-big">80+</div>
+      <div class="metric-label">Web3 Protocols</div>
+    </div>
+    <div class="metric-cell fade-in">
+      <div class="metric-big">340%</div>
+      <div class="metric-label">Avg. Growth Rate</div>
+    </div>
+    <div class="metric-cell fade-in">
+      <div class="metric-big">98%</div>
+      <div class="metric-label">Client Retention</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process fade-in" id="process">
+  <div class="section-label">How we work</div>
+  <h2 class="section-heading">From onboarding to orbit</h2>
+  <p class="section-sub">A four-phase engagement model designed for the speed of crypto.</p>
+  <div class="process-steps">
+    <div class="process-step fade-in">
+      <div class="step-num">01</div>
+      <div class="step-title">Audit</div>
+      <div class="step-desc">We map your current community health, competitive landscape, and narrative gaps in 48 hours.</div>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-num">02</div>
+      <div class="step-title">Strategy</div>
+      <div class="step-desc">Custom growth playbook: channels, cadences, content pillars, and OKRs aligned to your roadmap.</div>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-num">03</div>
+      <div class="step-title">Execute</div>
+      <div class="step-desc">Dedicated team ships daily: moderation, posts, AMAs, campaigns, and influencer activations.</div>
+    </div>
+    <div class="process-step fade-in">
+      <div class="step-num">04</div>
+      <div class="step-title">Scale</div>
+      <div class="step-desc">Monthly reviews, A/B experiments, and strategic pivots to compound your community flywheel.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials fade-in" id="work">
+  <div class="section-label">Voices</div>
+  <h2 class="section-heading">What builders say</h2>
+  <div class="testi-grid">
+    <div class="testi-card fade-in">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Ant tripled our Discord DAU in 8 weeks and built a moderation system that scaled through our TGE without a single incident. They understand crypto culture at a deep level.</p>
+      <div class="testi-author">Maya R.</div>
+      <div class="testi-role">Head of Growth, ZkLayer Protocol</div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Our Twitter presence went from ghost-town to 45K engaged followers in 4 months. The content quality actually attracted tier-1 VCs to DM us. Unreal ROI.</p>
+      <div class="testi-author">Daniel K.</div>
+      <div class="testi-role">Co-founder, Meridian Finance</div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Every agency promised us community. Ant delivered a tribe. The difference shows in our retention metrics — 78% of holders are still active 6 months post-TGE.</p>
+      <div class="testi-author">Priya N.</div>
+      <div class="testi-role">CMO, Nexus Chain</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing fade-in" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-heading">Transparent, protocol-first pricing</h2>
+  <p class="section-sub">No hidden fees, no 12-month lock-ins. Retainers that flex with your roadmap.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card fade-in">
+      <div class="price-tier">Seed</div>
+      <div class="price-amount">$2,400</div>
+      <div class="price-period">/ month</div>
+      <div class="price-features">
+        <div class="price-feature"><span class="price-feature-check">✓</span>Twitter/X management (daily posts)</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Discord moderation (8hrs/day)</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Monthly strategy call</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Content calendar</div>
+        <div class="price-feature" style="opacity:0.35"><span>—</span> Telegram ops</div>
+        <div class="price-feature" style="opacity:0.35"><span>—</span> KOL campaigns</div>
+      </div>
+      <a href="#contact" class="price-cta">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured fade-in">
+      <div class="price-tier">Growth</div>
+      <div class="price-amount">$5,800</div>
+      <div class="price-period">/ month · Most popular</div>
+      <div class="price-features">
+        <div class="price-feature"><span class="price-feature-check">✓</span>Full social stack (Twitter, Discord, TG)</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>24/7 moderation coverage</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>2× monthly AMA support</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Bi-weekly strategy sessions</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>KOL sourcing (up to 5/mo)</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Growth analytics dashboard</div>
+      </div>
+      <a href="#contact" class="price-cta">Get Started</a>
+    </div>
+
+    <div class="pricing-card fade-in">
+      <div class="price-tier">Protocol</div>
+      <div class="price-amount">Custom</div>
+      <div class="price-period">White-glove engagement</div>
+      <div class="price-features">
+        <div class="price-feature"><span class="price-feature-check">✓</span>Dedicated account team</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Token launch strategy</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Full-funnel content ops</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Investor narrative support</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Crisis communications</div>
+        <div class="price-feature"><span class="price-feature-check">✓</span>Priority response SLA</div>
+      </div>
+      <a href="#contact" class="price-cta">Book a Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in" id="contact">
+  <div class="section-label">Let's build</div>
+  <h2 class="section-heading">Ready to grow your community?</h2>
+  <p class="section-sub">Book a free 30-minute strategy call. We'll audit your current presence and tell you exactly where the gaps are.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@ant.xyz" class="btn-primary">Book a Free Call</a>
+    <a href="mailto:hello@ant.xyz" class="btn-secondary">hello@ant.xyz</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="logo-dot"></span>ant
+      </div>
+      <p class="footer-tagline">Community-first marketing for Web3 protocols and blockchain projects.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <div class="footer-col-title">Services</div>
+        <nav class="footer-links">
+          <a href="#services">Community Management</a>
+          <a href="#services">Social Media</a>
+          <a href="#services">Token Launches</a>
+          <a href="#services">Content Strategy</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <nav class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Work</a>
+          <a href="#">Journal</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Social</div>
+        <nav class="footer-links">
+          <a href="#" target="_blank" rel="noopener">Twitter/X</a>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Discord</a>
+          <a href="#" target="_blank" rel="noopener">Telegram</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Ant Agency. All rights reserved.</p>
+    <p class="footer-copy" style="font-family: var(--font-tag); letter-spacing: 0.05em;">Web3 community infrastructure.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>
